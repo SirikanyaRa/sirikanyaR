@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sirikanya Rattanawilai | Technical Program Management in Intelligent Data Operations</title>
+  <meta name="description" content="Portfolio of Sirikanya Rattanawilai: geospatial data acquisition, vendor and licensing management, QA/QC, automation, and AI-enabled data operations.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="#top">Sirikanya R.</a>
+      <ul>
+        <li><a href="#work">Selected work</a></li>
+        <li><a href="#playbook">Program playbook</a></li>
+        <li><a href="#dashboard">Dashboard demo</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Technical program management &middot; intelligent data operations</p>
+        <h1>I turn messy location data into reliable, auditable data products.</h1>
+        <p class="lead">
+          10+ years in map and geospatial data acquisition at HERE: supplier and vendor partners,
+          field and crowdsourced collection, QA/QC, data licensing and usage agreements, and
+          automation across APAC.
+        </p>
+        <div class="cta">
+          <a class="button" href="#work">See selected work</a>
+          <a class="button ghost" href="#dashboard">Open the KPI demo</a>
+        </div>
+        <p class="note">
+          All examples are anonymized process descriptions with synthetic data. No employer or
+          customer data, credentials, or partner names are shown.
+        </p>
+      </div>
+    </section>
+
+    <section id="work" class="container section">
+      <h2>Selected work</h2>
+
+      <article class="case">
+        <h3>1. An end-to-end data operations pipeline for POI data</h3>
+        <p class="meta">Data operations &middot; normalization &middot; geocoding &middot; validation</p>
+        <p>
+          <strong>Challenge.</strong> Point-of-interest data arrives from many sources with mixed
+multilingual names, placeholder or truncated brand suffixes, missing road names, and
+          inconsistent coordinates. Patching rows one by one does not scale and hides systemic errors.
+        </p>
+        <p>
+          <strong>Approach.</strong> I designed the work as a repeatable pipeline with a
+          quality gate at every stage, and a rule that fixes are applied to the whole file from raw
+          source data, never to a single row.
+        </p>
+
+        <figure class="diagram" aria-label="Pipeline diagram">
+          <svg viewBox="0 0 960 250" role="img" aria-labelledby="pipeTitle pipeDesc">
+            <title id="pipeTitle">POI data operations pipeline</title>
+            <desc id="pipeDesc">Source intake, normalize, geocode, enrich, validate, human review, deliver, with a feedback loop from review back to normalize.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0 0L10 5L0 10z" fill="#475569"/>
+              </marker>
+            </defs>
+            <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+              <rect class="box" x="10"  y="60" width="110" height="64" rx="10"/><text x="65"  y="88">Source</text><text x="65"  y="106">intake</text>
+              <rect class="box" x="145" y="60" width="110" height="64" rx="10"/><text x="200" y="88">Normalize</text><text x="200" y="106">names</text>
+              <rect class="box" x="280" y="60" width="110" height="64" rx="10"/><text x="335" y="88">Geocode</text><text x="335" y="106">+ archive</text>
+              <rect class="box" x="415" y="60" width="110" height="64" rx="10"/><text x="470" y="88">Enrich</text><text x="470" y="106">attributes</text>
+              <rect class="box accent" x="550" y="60" width="110" height="64" rx="10"/><text x="605" y="88">Validate</text><text x="605" y="106">full file</text>
+              <rect class="box" x="685" y="60" width="110" height="64" rx="10"/><text x="740" y="88">Human</text><text x="740" y="106">review</text>
+              <rect class="box" x="820" y="60" width="110" height="64" rx="10"/><text x="875" y="88">Deliver</text><text x="875" y="106">+ report</text>
+              <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+                <path d="M120 92H143"/><path d="M255 92H278"/><path d="M390 92H413"/>
+                <path d="M525 92H548"/><path d="M660 92H683"/><path d="M795 92H818"/>
+                <path d="M740 124V190H200V126" stroke-dasharray="6 5"/>
+              </g>
+              <text x="470" y="212" fill="#475569">Systemic issues feed back to normalization rules; rerun on the whole file</text>
+            </g>
+          </svg>
+        </figure>
+
+        <ul class="points">
+          <li><strong>Raw data stays untouched.</strong> Every output is rebuilt from the original source plus lookup tables and explicit overrides.</li>
+          <li><strong>Language rules are enforced.</strong> Each language field stays pure, so English fields contain only English and local-language fields contain only the local language. Known broken patterns such as <code>Brand -</code> or truncated suffixes are normalized deterministically.</li>
+          <li><strong>Full-file validators, not samples.</strong> Each run reports bad-value and missing-value counts for every language field across every record before delivery.</li>
+          <li><strong>Resilient to outages.</strong> If a remote translation or AI service is unavailable, a deterministic local fallback completes the file so delivery is not blocked.</li>
+          <li><strong>Raw API responses are archived</strong> next to extracted geocoding results, so every coordinate can be traced and audited.</li>
+          <li><strong>Explicit business rules.</strong> For example, when both a main road and a smaller street are candidates for a missing road name, the main road is used and the two are never combined.</li>
+        </ul>
+        <p class="tags"><span>Node.js</span><span>PowerShell</span><span>Python</span><span>GeoJSON</span><span>Geocoding</span><span>Multilingual text normalization</span></p>
+      </article>
+
+      <article class="case">
+        <h3>2. Evidence-based enrichment with human-review guardrails</h3>
+        <p class="meta">Data licensing &middot; compliance &middot; AI-enabled workflow design</p>
+        <p>
+          <strong>Challenge.</strong> Adding attributes such as opening hours is risky: scraped values can be
+          wrong, ambiguous, or not licensed for redistribution.
+        </p>
+        <p>
+          <strong>Approach.</strong> I built a collector that only extracts hours from unambiguous,
+          structured data (schema.org JSON-LD) on a source confirmed as the official website, and
+          otherwise returns an empty value with a clear reason.
+        </p>
+        <ul class="points">
+          <li><strong>No guessing.</strong> Missing, ambiguous, date-limited, or unsupported schedules stay null and are flagged for review.</li>
+          <li><strong>Permission is a data field.</strong> Each source carries an <em>official URL confirmed</em> flag and a <em>redistribution permission</em> flag, supplied by a person, never inferred.</li>
+          <li><strong>Every record is traceable.</strong> Output includes status, source URL, timestamp, and error text; even collected hours are marked <em>review required</em>.</li>
+          <li><strong>Safe by design.</strong> The tool never overwrites existing output, follows at most one exact-name branch link, and ships with offline tests.</li>
+        </ul>
+        <p class="tags"><span>PowerShell</span><span>JSON-LD</span><span>Data licensing</span><span>Offline tests</span></p>
+      </article>
+
+      <article class="case">
+        <h3>3. Image-frame QA triage with a dry-run-only decision planner</h3>
+        <p class="meta">Quality assurance &middot; coverage &middot; privacy &middot; risk control</p>
+        <p>
+          <strong>Challenge.</strong> Reviewing large batches of street-level image frames for blur and
+          coverage is slow, and a wrong bulk decision can leave gaps in coverage or weaken privacy protection.
+        </p>
+        <p>
+          <strong>Approach.</strong> I split analysis from decisions. A background analyzer scores sharpness and
+          flags candidates; a planner then proposes decisions as a <em>dry run</em> that never submits anything.
+        </p>
+        <ul class="points">
+          <li><strong>Hints, not verdicts.</strong> Blur flags are labelled as uncalibrated heuristics; &ldquo;not flagged&rdquo; never means approved.</li>
+          <li><strong>Hard safety limits.</strong> Proposed exclusions are blocked when coverage gaps are unknown, unsafe, or exceed a defined distance, and adjacent exclusions are blocked together.</li>
+          <li><strong>Integrity first.</strong> Originals are hash-verified and never overwritten; partial results are never published after a failure.</li>
+          <li><strong>Approval gates.</strong> Any future submission requires explicit approval and a fresh status check immediately before each write.</li>
+        </ul>
+        <p class="tags"><span>Node.js</span><span>Image analysis</span><span>QA design</span><span>Risk controls</span></p>
+      </article>
+    </section>
+
+    <section id="playbook" class="section">
+      <div class="container">
+        <h2>Program playbook</h2>
+        <p class="lead small">
+          How I would structure and run a data program that feeds machine learning. These pages are
+          <strong>illustrative</strong>: a conceptual overview and sample artifacts built with fictional data,
+          not a description of ML engineering work I have done.
+        </p>
+
+        <article class="case">
+          <h3>A. Where data operations fit in an ML data loop</h3>
+          <p class="meta">Conceptual overview &middot; quality gates &middot; feedback</p>
+          <figure class="diagram" aria-label="ML data loop diagram">
+            <svg viewBox="0 0 960 260" role="img" aria-labelledby="loopTitle loopDesc">
+              <title id="loopTitle">ML data loop</title>
+              <desc id="loopDesc">Collect, curate and select, label, train, evaluate, deploy, mine failures, with a feedback arrow from mine failures back to collect. Data operations covers collect, curate, and label; evaluation is a quality gate.</desc>
+              <defs>
+                <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0L10 5L0 10z" fill="#475569"/>
+                </marker>
+              </defs>
+              <g font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+                <rect class="box accent" x="22"  y="70" width="112" height="64" rx="10"/><text x="78"  y="99">Collect</text><text x="78"  y="116">data</text>
+                <rect class="box accent" x="156" y="70" width="112" height="64" rx="10"/><text x="212" y="99">Curate and</text><text x="212" y="116">select</text>
+                <rect class="box accent" x="290" y="70" width="112" height="64" rx="10"/><text x="346" y="99">Label</text><text x="346" y="116">+ QA sample</text>
+                <rect class="box" x="424" y="70" width="112" height="64" rx="10"/><text x="480" y="99">Train</text><text x="480" y="116">models</text>
+                <rect class="box gate" x="558" y="70" width="112" height="64" rx="10"/><text x="614" y="99">Evaluate</text><text x="614" y="116">quality gate</text>
+                <rect class="box" x="692" y="70" width="112" height="64" rx="10"/><text x="748" y="99">Deploy</text><text x="748" y="116">and validate</text>
+                <rect class="box" x="826" y="70" width="112" height="64" rx="10"/><text x="882" y="99">Mine</text><text x="882" y="116">failures</text>
+                <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow2)">
+                  <path d="M134 102H154"/><path d="M268 102H288"/><path d="M402 102H422"/>
+                  <path d="M536 102H556"/><path d="M670 102H690"/><path d="M804 102H824"/>
+                  <path d="M882 134V200H78V136" stroke-dasharray="6 5"/>
+                </g>
+                <text x="480" y="222" fill="#475569">Failure cases become the next collection and labeling priorities</text>
+                <text x="212" y="50" fill="#1e3a8a" font-weight="700">Data operations focus</text>
+                <path d="M22 58H402" stroke="#1d4ed8" stroke-width="2"/>
+              </g>
+            </svg>
+          </figure>
+          <ul class="points">
+            <li><strong>My role in the loop:</strong> make data supply predictable (sourcing, vendors, licenses), keep quality measurable (gates, sampling, metrics), and keep delivery on schedule.</li>
+            <li><strong>Programs fail at handoffs.</strong> I would define each handoff with an owner, an input and output contract, and a pass/fail quality check.</li>
+            <li><strong>Close the loop.</strong> Track how quickly failure cases turn into new data, and what each cycle costs.</li>
+          </ul>
+        </article>
+
+        <article class="case">
+          <h3>B. Sample program plan (fictional)</h3>
+          <p class="meta">Plan of record &middot; critical path &middot; RACI &middot; risks &middot; decisions</p>
+
+          <h4>Milestones and dependencies</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Milestone</th><th>Owner</th><th>Weeks</th><th>Depends on</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>M1</td><td>Define data requirements and quality gates</td><td>Data Ops</td><td>1&ndash;2</td><td>&ndash;</td><td><span class="pill ok">Done</span></td></tr>
+                <tr><td>M2</td><td>Onboard vendors and confirm licenses</td><td>Data Ops + Legal</td><td>2&ndash;5</td><td>M1</td><td><span class="pill ok">Done</span></td></tr>
+                <tr><td>M3</td><td>Automate intake and validation</td><td>Data Engineering</td><td>4&ndash;8</td><td>M1</td><td><span class="pill watch">In progress</span></td></tr>
+                <tr><td>M4</td><td>Labeling pilot with QA sampling</td><td>Vendor + Data Ops</td><td>6&ndash;9</td><td>M2, M3</td><td><span class="pill watch">In progress</span></td></tr>
+                <tr><td>M5</td><td>Evaluation gate readiness</td><td>ML Engineering</td><td>8&ndash;11</td><td>M4</td><td><span class="pill">Not started</span></td></tr>
+                <tr><td>M6</td><td>Scale to production cadence</td><td>Program</td><td>11&ndash;14</td><td>M5</td><td><span class="pill">Not started</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote"><strong>Critical path:</strong> M1 &rarr; M3 &rarr; M4 &rarr; M5 &rarr; M6. M2 has slack, so I protect M3 first when capacity is tight.</p>
+
+          <h4>RACI (R = responsible, A = accountable, C = consulted, I = informed)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Activity</th><th>Data Ops</th><th>Data Eng</th><th>ML Eng</th><th>Legal</th><th>Vendors</th></tr></thead>
+              <tbody>
+                <tr><td>Quality gates</td><td>A/R</td><td>C</td><td>C</td><td>I</td><td>I</td></tr>
+                <tr><td>Data licensing</td><td>R</td><td>I</td><td>I</td><td>A</td><td>C</td></tr>
+                <tr><td>Intake automation</td><td>C</td><td>A/R</td><td>I</td><td>&ndash;</td><td>C</td></tr>
+                <tr><td>Labeling QA</td><td>A/R</td><td>C</td><td>C</td><td>&ndash;</td><td>R</td></tr>
+                <tr><td>Release decision</td><td>R</td><td>C</td><td>A</td><td>C</td><td>I</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Risk register</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th><th>Owner</th></tr></thead>
+              <tbody>
+                <tr><td>Vendor delivers late or below quality target</td><td>Medium</td><td>High</td><td>Weekly scorecard, sampled acceptance checks, backup vendor identified</td><td>Data Ops</td></tr>
+                <tr><td>License terms block a planned use</td><td>Low</td><td>High</td><td>Confirm permitted use before onboarding; track expiry dates</td><td>Legal</td></tr>
+                <tr><td>Intake automation slips</td><td>Medium</td><td>Medium</td><td>Ship a manual fallback and protect the critical path</td><td>Data Eng</td></tr>
+                <tr><td>Labeling quality drifts at scale</td><td>Medium</td><td>High</td><td>Fixed audit sample per batch and a stop-the-line rule</td><td>Data Ops</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>Decision log</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ID</th><th>Decision</th><th>Reason</th><th>Alternative considered</th></tr></thead>
+              <tbody>
+                <tr><td>D-01</td><td>Use a sampled audit on each batch</td><td>Balances cost and defect detection</td><td>Review every record: too slow and costly</td></tr>
+                <tr><td>D-02</td><td>Start with two vendors, not four</td><td>Limits onboarding and license overhead</td><td>Four vendors: more coverage but a higher coordination load</td></tr>
+                <tr><td>D-03</td><td>Gate releases on measured quality, not dates</td><td>Avoids shipping data that fails evaluation</td><td>Date-driven release: predictable but risky</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="case">
+          <h3>C. Vendor and data licensing governance</h3>
+          <p class="meta">Licensing &middot; usage agreements &middot; compliance</p>
+          <p>
+            I treat a license as data that must be tracked, not a document that is filed away. Before a source is used, I check:
+          </p>
+          <ul class="points two-lists">
+            <li>Permitted use: internal, commercial, and model training</li>
+            <li>Redistribution and derivative works</li>
+            <li>Attribution requirements</li>
+            <li>Term, renewal, and expiry date</li>
+            <li>Geography and field-of-use limits</li>
+            <li>Retention, deletion, and audit rights</li>
+            <li>Privacy and personal-data obligations</li>
+            <li>Termination and change-of-terms handling</li>
+          </ul>
+          <h4>License tracker (fictional)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Source</th><th>Permitted use</th><th>Redistribution</th><th>Expires</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Source A</td><td>Internal + commercial</td><td>Allowed with attribution</td><td>2027-06</td><td><span class="pill ok">Active</span></td></tr>
+                <tr><td>Source B</td><td>Internal only</td><td>Not allowed</td><td>2027-01</td><td><span class="pill watch">Renew soon</span></td></tr>
+                <tr><td>Source C</td><td>Internal + model training</td><td>Pending confirmation</td><td>2028-03</td><td><span class="pill watch">Review</span></td></tr>
+                <tr><td>Source D</td><td>Not confirmed</td><td>Unknown</td><td>&ndash;</td><td><span class="pill risk">Blocked</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">Rule: a source with unknown terms is blocked from use until permission is confirmed in writing.</p>
+        </article>
+
+        <article class="case">
+          <h3>D. Measuring map data quality with SQL/PostGIS</h3>
+          <p class="meta">Coverage &middot; positional accuracy &middot; completeness &middot; ISO 19157</p>
+          <p>
+            Illustrative queries against a <strong>fictional schema</strong>, showing how I turn quality
+            targets into repeatable measurements. They are examples, not production code.
+          </p>
+<pre><code>-- Coverage: share of reference grid cells that contain at least one delivered feature
+SELECT v.vendor_name,
+       COUNT(DISTINCT g.cell_id) FILTER (WHERE f.feature_id IS NOT NULL)::numeric
+         / COUNT(DISTINCT g.cell_id) AS coverage
+FROM reference_grid g
+CROSS JOIN vendors v
+LEFT JOIN delivered_features f
+  ON f.vendor_id = v.vendor_id AND ST_Intersects(f.geom, g.geom)
+GROUP BY v.vendor_name;
+
+-- Positional accuracy: share of features within 5 m of the matched reference feature
+SELECT f.vendor_id,
+       AVG((ST_Distance(f.geom::geography, r.geom::geography) &lt;= 5)::int) AS within_5m
+FROM delivered_features f
+JOIN reference_features r ON r.ref_id = f.ref_id
+GROUP BY f.vendor_id;
+
+-- Attribute completeness: share of features with a non-empty English name
+SELECT vendor_id,
+       1 - AVG((name_en IS NULL OR name_en = '')::int) AS name_completeness
+FROM delivered_features
+GROUP BY vendor_id;</code></pre>
+          <h4>How the metrics map to ISO 19157 quality elements</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ISO 19157 element</th><th>Example measure</th></tr></thead>
+              <tbody>
+                <tr><td>Completeness</td><td>Grid coverage; omission and commission rates</td></tr>
+                <tr><td>Positional accuracy</td><td>Share of features within a distance tolerance</td></tr>
+                <tr><td>Thematic accuracy</td><td>Correct classification or attribute value rate in an audit sample</td></tr>
+                <tr><td>Logical consistency</td><td>Schema, format, and topology rule violations</td></tr>
+                <tr><td>Temporal quality</td><td>Data freshness and update lag</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section alt">
+      <div class="container">
+        <h2>KPI dashboard demo</h2>
+        <p class="lead small">
+          A sample operations dashboard built with <strong>synthetic data</strong> to show how I track
+          throughput, quality, timeliness, and vendor performance.
+        </p>
+
+        <div class="kpis" id="kpis" aria-live="polite"></div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Weekly records delivered</h3>
+            <div id="chart-throughput" class="chart" role="img" aria-label="Bar chart of weekly records delivered"></div>
+          </div>
+          <div class="card">
+            <h3>Defect rate and on-time delivery (%)</h3>
+            <div id="chart-quality" class="chart" role="img" aria-label="Line chart of defect rate and on-time delivery"></div>
+            <p class="legend"><span class="dot defect"></span>Defect rate <span class="dot ontime"></span>On-time delivery</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Cost per 1,000 records (USD)</h3>
+            <div id="chart-cost" class="chart" role="img" aria-label="Bar chart of cost per 1,000 records"></div>
+          </div>
+          <div class="card">
+            <h3>Median turnaround (days)</h3>
+            <div id="chart-turnaround" class="chart" role="img" aria-label="Bar chart of median turnaround in days"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Vendor scorecard</h3>
+            <label>Sort by
+              <select id="sort">
+                <option value="quality">Quality</option>
+                <option value="coverage">Coverage</option>
+                <option value="timeliness">Timeliness</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table id="vendors">
+              <thead><tr><th>Vendor</th><th>Coverage</th><th>Quality</th><th>Timeliness</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="footnote">Targets: coverage &ge; 95%, quality &ge; 97%, timeliness &ge; 90%. All figures are fictional.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container section">
+      <h2>About me</h2>
+      <div class="two-col">
+        <div>
+          <p>
+            I lead complex, multi-partner data operations: supplier onboarding, crowdsourcing, field
+            collection, QA/QC, licensing and usage agreements, and delivery for navigation, logistics,
+            and automotive use cases. I build the dashboards and automation that make these
+            operations measurable, and I work closely with engineers to define what a pipeline must
+            check and deliver.
+          </p>
+          <p>
+            Earlier in my career I ran field survey operations and supervised LiDAR and IFSAR
+            production QA/QC, which gave me a grounding in sensor-derived data quality and capacity planning.
+          </p>
+        </div>
+        <ul class="skills">
+          <li><strong>Program and operations:</strong> KPI tracking, vendor and supplier management, cross-team delivery across APAC</li>
+          <li><strong>Data:</strong> SQL/PostGIS, GIS tools, QA/QC, data licensing and usage agreements</li>
+          <li><strong>Automation and AI:</strong> web scraping, workflow automation, AI-assisted enrichment</li>
+          <li><strong>Code:</strong> JavaScript, React, Python (basic), PowerShell</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>
+          Email: <a href="mailto:sirikanya.rattanawilai9@gmail.com">sirikanya.rattanawilai9@gmail.com</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> Sirikanya Rattanawilai. Examples use anonymized processes and synthetic data.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

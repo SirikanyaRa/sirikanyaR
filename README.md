@@ -1,26 +1,31 @@
-# Portfolio site
+# Sirikanya Rattanawilai: Portfolio
 
-Static portfolio for Sirikanya Rattanawilai. No build step or dependencies.
+**Technical program management in intelligent data operations**
 
-- `index.html`: content and case studies
-- `styles.css`: styling
-- `script.js`: KPI dashboard demo (synthetic data only)
+🔗 **Live site: https://sirikanyara.github.io/sirikanyaR/**
 
-## Preview locally
+10+ years in geospatial and location data operations: sourcing, supplier and vendor management, data licensing and
+usage agreements, QA/QC, automation, and delivery across APAC.
 
-```powershell
-python -m http.server 8080
-```
+## What's on the site
 
-Then open http://localhost:8080.
+- **Selected work:** anonymized case studies on data pipelines with quality gates, evidence-based enrichment with
+  human-review guardrails, and image-frame QA triage with a dry-run-only planner
+- **Program playbook:** an illustrative overview of where data operations fit in an ML data loop, plus a sample
+  program plan (milestones, critical path, RACI, risk register, decision log), data licensing governance, and
+  SQL/PostGIS quality metrics mapped to ISO 19157
+- **KPI dashboard demo:** throughput, defect rate, on-time delivery, cost, turnaround, and a vendor scorecard
 
-## Publish on GitHub Pages
+## Note on the content
 
-1. Push these files to the `main` branch of a public repository.
-2. In the repository, open **Settings > Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-3. The site is published at `https://<username>.github.io/<repository>/` (or `https://<username>.github.io/` for a repository named `<username>.github.io`).
+All examples are anonymized process descriptions with **synthetic data**. They contain no employer, customer, or
+partner data. The program playbook is illustrative and is not a description of ML engineering work.
 
-## Before publishing
+## Contact
 
-- Everything here is anonymized or synthetic. Do not add employer or customer data, partner names, API keys, or `.env` files.
-- Add real, approved metrics to the case studies if you are allowed to share them.
+Sirikanya Rattanawilai · sirikanya.rattanawilai9@gmail.com
+
+## Technical notes
+
+Static site with no build step or dependencies: `index.html`, `styles.css`, and `script.js`.
+To preview locally, run `python -m http.server 8080` in this folder and open http://localhost:8080.

@@ -4,7 +4,7 @@
 
 🔗 **Live site: https://sirikanyara.github.io/sirikanyaR/**
 
-10+ years in geospatial and location data operations: sourcing, supplier and vendor management, data licensing and
+10+ years in location data operations: sourcing, supplier and vendor management, data licensing and
 usage agreements, QA/QC, automation, and delivery across APAC.
 
 ## What's on the site
